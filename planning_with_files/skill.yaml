@@ -1,0 +1,53 @@
+name: planning-with-files
+version: 1.0.0
+description: >
+  An autonomous planning skill that breaks complex goals into actionable steps,
+  persists the plan and progress in local files, and iteratively executes,
+  verifies, and revises each step until the goal is complete.
+author: TingSongDay
+license: MIT
+entry_point: planning_with_files
+skill_type: autonomous
+category: planning
+model_requirements:
+  min_context_window: 16000
+  recommended_model: gpt-4o
+supports:
+  - function_calling
+  - streaming
+tools:
+  - name: create_plan
+    description: Decompose a goal into an ordered list of steps and persist the plan to a file.
+  - name: read_plan
+    description: Read the current plan from disk.
+  - name: update_step_status
+    description: Mark a specific step as pending, in_progress, done, or failed.
+  - name: revise_plan
+    description: Add, remove, or reorder steps in an existing plan.
+  - name: write_file
+    description: Create or overwrite an arbitrary project file.
+  - name: read_file
+    description: Read the contents of any project file.
+  - name: append_to_file
+    description: Append content to an existing file.
+  - name: list_files
+    description: List all files created in the workspace.
+  - name: delete_file
+    description: Delete a workspace file.
+  - name: execute_step
+    description: Execute the next pending step in the plan.
+  - name: get_progress
+    description: Return a summary of how many steps are done / total.
+parameters:
+  workspace_dir:
+    type: string
+    default: ./workspace
+  plan_filename:
+    type: string
+    default: plan.json
+  max_retries_per_step:
+    type: integer
+    default: 3
+  auto_advance:
+    type: boolean
+    default: true
